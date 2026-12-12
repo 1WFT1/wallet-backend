@@ -19,10 +19,13 @@ model Account {
   id       Int           @id @default(autoincrement())
   userId   Int           @map("user_id")
   currency String        @db.Char(3)
+  balance  Decimal       @default(0) @db.Decimal(18, 2)
+  reserved Decimal       @default(0) @db.Decimal(18, 2)
   user     User          @relation(fields: [userId], references: [id])
   outgoing Transaction[] @relation("from")
   incoming Transaction[] @relation("to")
 
+  @@index([userId])
   @@map("accounts")
 }
 
@@ -30,16 +33,33 @@ model Transaction {
   id            Int               @id @default(autoincrement())
   accountFromId Int?              @map("account_from")
   accountToId   Int?              @map("account_to")
-  amount        Float
+  amount        Decimal           @db.Decimal(18, 2)
   status        TransactionStatus
   parentId      Int?              @map("parent_id")
-  createdAt     DateTime          @map("created_at") @db.Timestamptz(3)
-  accountFrom   Account?          @relation("from", fields: [accountFromId], references: [id])
-  accountTo     Account?          @relation("to", fields: [accountToId], references: [id])
-  parent        Transaction?      @relation("parent", fields: [parentId], references: [id])
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  accountFrom   Account?          @relation("from", fields: [accountFromId], references: [id], onDelete: Restrict)
+  accountTo     Account?          @relation("to", fields: [accountToId], references: [id], onDelete: Restrict)
+  parent        Transaction?      @relation("parent", fields: [parentId], references: [id], onDelete: Restrict)
   children      Transaction[]     @relation("parent")
 
+  walletOperation WalletOperation?
+
+  @@index([accountFromId, createdAt, id])
+  @@index([accountToId, createdAt, id])
+  @@index([parentId])
   @@map("transactions")
+}
+
+model WalletOperation {
+  idempotencyKey String              @id @map("idempotency_key") @db.VarChar(128)
+  type           WalletOperationType
+  requestHash    String              @map("request_hash") @db.Char(64)
+  transactionId  Int                 @unique @map("transaction_id")
+  createdAt      DateTime            @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  transaction Transaction @relation(fields: [transactionId], references: [id], onDelete: Restrict)
+
+  @@map("wallet_operations")
 }
 
 enum TransactionStatus {
@@ -48,4 +68,12 @@ enum TransactionStatus {
   FAILED
 
   @@map("transaction_status")
+}
+
+enum WalletOperationType {
+  DEPOSIT
+  WITHDRAWAL
+  TRANSFER
+
+  @@map("wallet_operation_type")
 }

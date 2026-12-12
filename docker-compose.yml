@@ -1,8 +1,44 @@
+x-app: &app
+  image: wallet-backend:local
+  init: true
+  restart: unless-stopped
+  environment:
+    NODE_ENV: production
+    PORT: "3000"
+    DATABASE_URL: postgresql://postgres:postgres@db:5432/postgres
+  depends_on:
+    db:
+      condition: service_healthy
+    migrate:
+      condition: service_completed_successfully
+  healthcheck:
+    test:
+      - CMD
+      - node
+      - -e
+      - >-
+        fetch('http://127.0.0.1:3000/graphql', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ query: '{ __typename }' })
+        }).then(async response => {
+          const body = await response.json();
+          process.exit(
+            response.ok && body.data?.__typename === 'Query' ? 0 : 1
+          );
+        }).catch(() => process.exit(1));
+    interval: 10s
+    timeout: 5s
+    retries: 5
+    start_period: 30s
+
 services:
   db:
     image: postgres:19
     environment:
       POSTGRES_PASSWORD: postgres
+    ports:
+      - "127.0.0.1:5432:5432"
     volumes:
       - db-data:/var/lib/postgresql
     healthcheck:
@@ -11,13 +47,27 @@ services:
       timeout: 5s
       retries: 10
 
-  app:
-    build: .
+  migrate:
+    image: wallet-backend-migrations:local
+    build:
+          context: .
+          target: migrate
+    restart: "no"
     environment:
       DATABASE_URL: postgresql://postgres:postgres@db:5432/postgres
     depends_on:
       db:
         condition: service_healthy
+
+  app1:
+    <<: *app
+    build:
+      context: .
+      target: runtime
+
+  app2:
+    <<: *app
+    pull_policy: never
 
   nginx:
     image: nginx:alpine
@@ -26,7 +76,11 @@ services:
     ports:
       - "3000:80"
     depends_on:
-      - app
+      app1:
+        condition: service_healthy
+      app2:
+        condition: service_healthy
+
 
 volumes:
   db-data:

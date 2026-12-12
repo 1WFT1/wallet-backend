@@ -6,6 +6,15 @@
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
+  "overrides": {
+    "@graphql-tools/utils": "12.1.0",
+    "@prisma/config": {
+      "effect": "3.22.1"
+    },
+    "@nestjs/cli": {
+      "minimatch": "11.0.10"
+    }
+  },
   "scripts": {
     "postinstall": "prisma generate",
     "build": "nest build",
@@ -14,7 +23,8 @@
     "start:dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",
-    "lint": "eslint \"src/**/*.ts\" prisma.config.ts --fix"
+    "lint": "eslint \"src/**/*.ts\" prisma.config.ts --fix",
+    "test": "node tests/run-integration-tests.mjs"
   },
   "dependencies": {
     "@apollo/server": "^5.5.3",
@@ -26,6 +36,7 @@
     "@nestjs/platform-express": "^12.6.3",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
+    "dataloader": "^2.2.3",
     "dotenv": "^18.0.10",
     "graphql": "^16.15.0",
     "pg": "^8.23.1",

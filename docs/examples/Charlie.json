@@ -1,0 +1,86 @@
+﻿{
+    "data":  {
+                 "user":  {
+                              "name":  "Charlie",
+                              "accounts":  [
+                                               {
+                                                   "currency":  "USD",
+                                                   "balance":  "1047.23",
+                                                   "available":  "1047.23",
+                                                   "transactions":  [
+                                                                        {
+                                                                            "amount":  "5000.00",
+                                                                            "createdAt":  "2026-03-03T10:00:00.000Z"
+                                                                        },
+                                                                        {
+                                                                            "amount":  "120.00",
+                                                                            "createdAt":  "2026-03-02T10:00:00.000Z"
+                                                                        },
+                                                                        {
+                                                                            "amount":  "120.00",
+                                                                            "createdAt":  "2026-02-06T10:00:00.000Z"
+                                                                        },
+                                                                        {
+                                                                            "amount":  "120.00",
+                                                                            "createdAt":  "2026-02-05T10:00:00.000Z"
+                                                                        },
+                                                                        {
+                                                                            "amount":  "125.00",
+                                                                            "createdAt":  "2026-02-02T10:00:00.000Z"
+                                                                        },
+                                                                        {
+                                                                            "amount":  "77.77",
+                                                                            "createdAt":  "2026-01-22T10:00:00.000Z"
+                                                                        },
+                                                                        {
+                                                                            "amount":  "250.00",
+                                                                            "createdAt":  "2026-01-20T10:00:00.000Z"
+                                                                        },
+                                                                        {
+                                                                            "amount":  "1000.00",
+                                                                            "createdAt":  "2026-01-01T01:00:00.000Z"
+                                                                        }
+                                                                    ]
+                                               },
+                                               {
+                                                   "currency":  "GBP",
+                                                   "balance":  "0.00",
+                                                   "available":  "0.00",
+                                                   "transactions":  [
+                                                                        {
+                                                                            "amount":  "300.00",
+                                                                            "createdAt":  "2026-03-05T10:00:00.000Z"
+                                                                        },
+                                                                        {
+                                                                            "amount":  "300.00",
+                                                                            "createdAt":  "2026-03-04T10:00:00.000Z"
+                                                                        }
+                                                                    ]
+                                               }
+                                           ],
+                              "monthlyStats":  [
+                                                   {
+                                                       "month":  "2026-01",
+                                                       "currency":  "USD",
+                                                       "income":  "1250.00",
+                                                       "expense":  "77.77",
+                                                       "count":  3
+                                                   },
+                                                   {
+                                                       "month":  "2026-02",
+                                                       "currency":  "USD",
+                                                       "income":  "0.00",
+                                                       "expense":  "245.00",
+                                                       "count":  2
+                                                   },
+                                                   {
+                                                       "month":  "2026-03",
+                                                       "currency":  "USD",
+                                                       "income":  "120.00",
+                                                       "expense":  "0.00",
+                                                       "count":  1
+                                                   }
+                                               ]
+                          }
+             }
+}

@@ -1,0 +1,25 @@
+services:
+  db:
+    ports: !reset []
+
+  tests:
+    image: wallet-backend:local
+    pull_policy: never
+    profiles:
+      - testing
+    environment:
+      NODE_ENV: test
+      WALLET_INTEGRATION_TESTS: "1"
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/postgres
+    volumes:
+      - ./tests:/app/tests:ro
+    depends_on:
+      app1:
+        condition: service_healthy
+      app2:
+        condition: service_healthy
+    command:
+      - node
+      - --test
+      - --test-concurrency=1
+      - tests/integration/wallet.test.mjs
